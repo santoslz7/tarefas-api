@@ -25,7 +25,8 @@ Para parar (os dados são mantidos):
 docker compose down
 ```
 
-O front-end (HTML, CSS e JavaScript puro) fica em `src/main/resources/static` e é servido pelo próprio Spring Boot. Como front e API compartilham a mesma origem, não é necessário configurar CORS.
+O front-end (HTML, CSS e JavaScript puro) fica em `src/main/resources/static` e é servido pelo próprio Spring Boot.
+Como front e API compartilham a mesma origem, não é necessário configurar CORS.
 
 ## Endpoints
 
