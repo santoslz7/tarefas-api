@@ -1,4 +1,4 @@
-const API = "http://localhost:8080/tarefa";
+const API = "/tarefa";
 const PER = 8;
 const $ = s => document.querySelector(s);
 const S = {all: [], q: "", filter: "todas", sort: "venc", page: 1, editing: null, deleting: null, loading: true};

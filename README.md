@@ -8,13 +8,16 @@ API REST para gerenciamento de tarefas, com interface web simples.
 
 Pré-requisito: Docker instalado.
 
-**1. Back-end (API + banco)**
-
 ```bash
 docker compose up -d --build
 ```
 
-A API sobe em `http://localhost:8080`. Os dados ficam no volume `pgdata` e sobrevivem a reinícios.
+Um único comando sobe a API, o banco e o front-end. Acesse:
+
+- Interface web: `http://localhost:8080`
+- API: `http://localhost:8080/tarefa`
+
+Os dados ficam no volume `pgdata` e sobrevivem a reinícios.
 
 Para parar (os dados são mantidos):
 
@@ -22,14 +25,7 @@ Para parar (os dados são mantidos):
 docker compose down
 ```
 
-**2. Front-end**
-
-```bash
-cd frontend
-python -m http.server 5500
-```
-
-Acesse `http://localhost:5500`. O front precisa ser aberto por `localhost` (a API libera CORS apenas para `http://localhost:*`).
+O front-end (HTML, CSS e JavaScript puro) fica em `src/main/resources/static` e é servido pelo próprio Spring Boot. Como front e API compartilham a mesma origem, não é necessário configurar CORS.
 
 ## Endpoints
 
@@ -86,6 +82,7 @@ Camadas: `Controller` (HTTP) → `Service` (regras de negócio) → `Repository`
 - Profile `docker`: usa PostgreSQL.
 - Dockerfile multi-stage (build com JDK e Maven, execução apenas com JRE).
 - Docker Compose com healthcheck: a API só inicia quando o banco está pronto.
+
 ## Testes
 
 ```bash
